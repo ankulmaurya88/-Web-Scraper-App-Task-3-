@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Web Scraper</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+  <h2>Web Scraper Tool</h2>
+  <form method="POST" action="/scrape" onsubmit="showLoading()" autocomplete="off"  >
+    <input type="text" name="url" placeholder="Enter website URL"   required autocomplete="off" >
+    <input type="submit" value="Scrape" id="submitBtn">
+  </form>
+
+  <div id="loading" style="display:none;">
+    🔄 Scraping in progress...
+    <div id="countdown"></div>
+  </div>
+
+  {% if error %}
+    <p style="color:red;">{{ error }}</p>
+  {% endif %}
+
+  <script>
+    function showLoading() {
+      document.getElementById("loading").style.display = "block";
+      document.getElementById("submitBtn").disabled = true;
+
+      let sec = 5;
+      const interval = setInterval(() => {
+        if (sec > 0) {
+          document.getElementById("countdown").innerText = sec + " seconds remaining...";
+          sec--;
+        } else {
+          clearInterval(interval);
+          document.getElementById("countdown").innerText = "Finishing up...";
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
